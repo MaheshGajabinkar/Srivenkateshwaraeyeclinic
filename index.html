@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Venkateshwara Eye Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── Design Tokens ─── */
+    :root {
+      --gold: #C8922A;
+      --gold-light: #F0D9A0;
+      --gold-pale: #FBF4E3;
+      --navy: #0D2240;
+      --navy-mid: #1A3660;
+      --teal: #1B6B6B;
+      --teal-light: #E4F3F3;
+      --white: #FFFFFF;
+      --off-white: #FAF8F4;
+      --text-dark: #0D2240;
+      --text-mid: #3D5270;
+      --text-muted: #7A8CA0;
+      --border: rgba(200, 146, 42, 0.2);
+      --radius: 4px;
+      --radius-lg: 12px;
+      --shadow: 0 2px 24px rgba(13, 34, 64, 0.08);
+      --shadow-lg: 0 8px 48px rgba(13, 34, 64, 0.14);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --transition: 0.28s ease;
+    }
+
+    /* ─── Reset & Base ─── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--off-white);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ─── Utility ─── */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-sm {
+      padding: 64px 0;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-light);
+      background: var(--gold-pale);
+      padding: 5px 14px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+
+    .heading-xl {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--navy);
+    }
+
+    .heading-lg {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+
+    .heading-md {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .body-text {
+      color: var(--text-mid);
+      font-size: 1.025rem;
+      line-height: 1.75;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #b07a1e;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(200, 146, 42, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--white);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-mid);
+      transform: translateY(-1px);
+    }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 18px 0 28px;
+    }
+
+    /* ─── Navbar ─── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(13, 34, 64, 0.08);
+      box-shadow: 0 2px 16px rgba(13, 34, 64, 0.06);
+      transition: all var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: opacity var(--transition);
+    }
+
+    .logo:hover {
+      opacity: 0.85;
+    }
+
+    /* Use the real colored logo image, crop the transparent padding with negative margin */
+    .logo-img {
+      height: 90px;
+      width: auto;
+      display: block;
+      /* Pull in the transparent padding around the logo art */
+      margin: -14px -18px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--navy);
+      background: rgba(13, 34, 64, 0.06);
+    }
+
+    .nav-cta {
+      margin-left: 12px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 72px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('clinic-bg.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(13, 34, 64, 0.92) 0%, rgba(13, 34, 64, 0.78) 50%, rgba(13, 34, 64, 0.55) 100%),
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(27, 107, 107, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200, 146, 42, 0.08) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      padding: 64px 0;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .hero-eyebrow span {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 440px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-card-stack {
+      position: relative;
+      width: 380px;
+      height: 460px;
+    }
+
+    .hero-img-card {
+      position: absolute;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-img-main {
+      width: 300px;
+      height: 380px;
+      top: 0;
+      left: 40px;
+      background: linear-gradient(160deg, var(--teal) 0%, var(--navy-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-img-accent {
+      width: 200px;
+      height: 200px;
+      bottom: -20px;
+      right: 0;
+      background: linear-gradient(135deg, var(--gold) 0%, #e0a030 100%);
+      border: 4px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img-accent img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-float-badge {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      background: var(--white);
+      border-radius: 10px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-float-badge .badge-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold-pale);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-float-badge .badge-text {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .hero-float-badge .badge-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .eye-svg {
+      opacity: 0.25;
+    }
+
+    /* ─── Ticker ─── */
+    .ticker {
+      background: var(--gold);
+      padding: 12px 0;
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 64px;
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+
+    .ticker span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ticker span::after {
+      content: '✦';
+      opacity: 0.6;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ─── Services ─── */
+    .services {
+      background: var(--white);
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      padding: 36px 28px;
+      border: 1px solid rgba(13, 34, 64, 0.08);
+      border-radius: var(--radius-lg);
+      background: var(--off-white);
+      transition: all var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--teal-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--teal);
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .service-arrow {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .service-card:hover .service-arrow {
+      opacity: 1;
+    }
+
+    /* ─── About / Doctor ─── */
+    .about {
+      background: var(--off-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img {
+      position: relative;
+    }
+
+    .about-portrait {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 20px;
+      background: linear-gradient(160deg, var(--teal) 0%, var(--navy) 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-portrait-placeholder {
+      opacity: 0.2;
+      font-family: var(--font-serif);
+      font-size: 6rem;
+      color: white;
+      user-select: none;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(200, 146, 42, 0.25);
+      min-width: 160px;
+    }
+
+    .about-badge-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .about-badge-label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 4px;
+    }
+
+    .credentials {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .credential {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid rgba(13, 34, 64, 0.06);
+      font-size: 0.88rem;
+      color: var(--text-mid);
+    }
+
+    .credential-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ─── Why Us ─── */
+    .why {
+      background: var(--navy);
+    }
+
+    .why .heading-lg {
+      color: var(--white);
+    }
+
+    .why .body-text {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .why .divider {
+      background: linear-gradient(90deg, var(--gold), rgba(200, 146, 42, 0.3));
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      margin-top: 56px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .why-item {
+      padding: 40px 28px;
+      background: rgba(255, 255, 255, 0.03);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background var(--transition);
+    }
+
+    .why-item:last-child {
+      border-right: none;
+    }
+
+    .why-item:hover {
+      background: rgba(200, 146, 42, 0.06);
+    }
+
+    .why-num {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .why-item h4 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .why-item p {
+      font-size: 0.87rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+    }
+
+    /* ─── Products/Shop (e-commerce ready) ─── */
+    .shop {
+      background: var(--white);
+    }
+
+    .shop-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .shop-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border: 1px solid rgba(13, 34, 64, 0.12);
+      border-radius: 100px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all var(--transition);
+      background: transparent;
+      font-family: var(--font-sans);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      border: 1px solid rgba(13, 34, 64, 0.08);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--off-white);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-img {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--teal-light) 0%, #d0e8e8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img svg {
+      width: 56px;
+      height: 56px;
+      opacity: 0.4;
+      stroke: var(--teal);
+      fill: none;
+      stroke-width: 1.2;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .product-wishlist {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .product-wishlist:hover {
+      background: var(--gold-pale);
+    }
+
+    .product-wishlist svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .product-body {
+      padding: 18px 20px 22px;
+    }
+
+    .product-cat {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .product-price span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+
+    /* Product image real photo */
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.05);
+    }
+
+    /* Share button */
+    .product-share {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 32px;
+      height: 32px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+      z-index: 2;
+    }
+
+    .product-share:hover {
+      background: var(--teal-light);
+      transform: scale(1.1);
+    }
+
+    .product-share svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--teal);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ─── Appointment ─── */
+    .appointment {
+      background: var(--off-white);
+    }
+
+    .appointment-inner {
+      background: var(--navy);
+      border-radius: 24px;
+      padding: 72px 64px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appointment-inner::before {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 80px solid rgba(200, 146, 42, 0.06);
+    }
+
+    .appointment-inner::after {
+      content: '';
+      position: absolute;
+      left: 40%;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(27, 107, 107, 0.12);
+    }
+
+    .appt-left .heading-lg {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .appt-left .body-text {
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 36px;
+    }
+
+    .appt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .appt-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .appt-info-item .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(200, 146, 42, 0.15);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .appt-info-item .icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .appt-info-item .text {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    .appt-info-item .text strong {
+      color: var(--white);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .appt-form {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 36px 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(13, 34, 64, 0.12);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--text-dark);
+      background: var(--off-white);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: var(--white);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 6px;
+      justify-content: center;
+      font-size: 0.95rem;
+      padding: 16px;
+    }
+
+    /* ─── Testimonials ─── */
+    .testimonials {
+      background: var(--white);
+      padding: 80px 0 88px;
+    }
+
+    .testimonials .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .testimonials .heading-lg {
+      font-family: var(--font-serif);
+      color: var(--teal);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .testimonials .divider {
+      margin: 14px auto 0;
+    }
+
+    .testimonials-slider {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+      padding: 4px 0;
+    }
+
+    .testimonial-card {
+      min-width: calc((100% - 40px) / 3);
+      max-width: calc((100% - 40px) / 3);
+      flex-shrink: 0;
+      padding: 22px 22px 26px;
+      border-radius: 10px;
+      background: var(--off-white);
+      border: 1px solid rgba(13, 34, 64, 0.08);
+      box-shadow: 0 2px 12px rgba(13, 34, 64, 0.06);
+      position: relative;
+    }
+
+    .testimonial-card::before { content: none; }
+
+    .tc-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tc-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--navy-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      color: var(--white);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .tc-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tc-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .tc-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .tc-google {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .tc-stars {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-bottom: 10px;
+    }
+
+    .tc-stars span {
+      font-size: 15px;
+      color: #FBBC04;
+      line-height: 1;
+    }
+
+    .tc-verified {
+      width: 14px;
+      height: 14px;
+      margin-left: 4px;
+    }
+
+    .testimonial-card p {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      font-style: normal;
+      margin: 0;
+    }
+
+    .slider-nav {
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--white);
+      border: none;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: all var(--transition);
+    }
+
+    .slider-nav:hover {
+      background: var(--gold-pale);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .slider-nav svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-dark);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(13, 34, 64, 0.15);
+      cursor: pointer;
+      transition: all var(--transition);
+      padding: 0;
+    }
+
+    .slider-dot.active {
+      background: var(--teal);
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 900px) {
+      .testimonial-card {
+        min-width: calc((100% - 20px) / 2);
+        max-width: calc((100% - 20px) / 2);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .testimonial-card {
+        min-width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(200,146,42,0.12);
+    }
+    .footer-main {
+      padding: 56px 0 40px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr 1.4fr;
+      gap: 48px;
+    }
+    /* Logo white box in footer */
+    .footer-logo-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+    }
+    .footer-logo-box img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+    .footer-brand p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+      max-width: 270px;
+    }
+    .footer-col h5 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 11px; }
+    .footer-col ul li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-col ul li::before {
+      content: '▸';
+      color: var(--gold);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.55);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    /* Contact column */
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .footer-contact-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(200,146,42,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .footer-contact-icon svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 2; }
+    .footer-contact-text {
+      font-size: 0.855rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+    .footer-contact-text a { color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .footer-contact-text a:hover { color: var(--white); }
+    /* Social icons */
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .footer-social-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55);
+      transition: all var(--transition);
+      font-size: 0.75rem;
+    }
+    .footer-social-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+    .footer-social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    /* Footer bottom */
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+    }
+    .footer-powered {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-powered span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-powered img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    /* ─── Mobile Menu ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 24px;
+      z-index: 99;
+      border-bottom: 1px solid rgba(13, 34, 64, 0.08);
+      box-shadow: 0 8px 24px rgba(13, 34, 64, 0.06);
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 12px 16px;
+      color: var(--text-mid);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .mobile-menu a:hover {
+      background: rgba(13, 34, 64, 0.05);
+      color: var(--navy);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    /* ─── Scroll top ─── */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all var(--transition);
+      z-index: 90;
+      border: none;
+      box-shadow: 0 4px 16px rgba(200, 146, 42, 0.4);
+    }
+
+    .scroll-top.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-top svg {
+      width: 18px;
+      height: 18px;
+      stroke: white;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ─── Floating Social Sidebar ─── */
+    .social-sidebar {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .social-sidebar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--navy);
+      color: var(--white);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .social-sidebar a:first-child {
+      border-radius: 8px 0 0 0;
+    }
+
+    .social-sidebar a:last-child {
+      border-radius: 0 0 0 8px;
+    }
+
+    .social-sidebar a svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      transition: transform 0.3s ease;
+    }
+
+    .social-sidebar a:hover {
+      width: 52px;
+    }
+
+    .social-sidebar a:hover svg {
+      transform: scale(1.15);
+    }
+
+    .social-sidebar a.si-fb:hover {
+      background: #1877F2;
+    }
+
+    .social-sidebar a.si-ig:hover {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+
+    .social-sidebar a.si-wa:hover {
+      background: #25D366;
+    }
+
+    @media (max-width: 580px) {
+      .social-sidebar {
+        top: auto;
+        bottom: 80px;
+        right: 0;
+        transform: none;
+      }
+
+      .social-sidebar a {
+        width: 38px;
+        height: 38px;
+      }
+
+      .social-sidebar a:hover {
+        width: 44px;
+      }
+
+      .social-sidebar a svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: center;
+      }
+
+      .hero-desc {
+        margin: 0 auto 40px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-img {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .appointment-inner {
+        grid-template-columns: 1fr;
+        padding: 48px 32px;
+        gap: 40px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .section {
+        padding: 64px 0;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .appointment-inner {
+        padding: 36px 24px;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .delay-1 {
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .delay-2 {
+      animation-delay: 0.22s;
+      opacity: 0;
+    }
+
+    .delay-3 {
+      animation-delay: 0.36s;
+      opacity: 0;
+    }
+
+    .delay-4 {
+      animation-delay: 0.5s;
+      opacity: 0;
+    }
+
+    .delay-5 {
+      animation-delay: 0.65s;
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── Navbar ─── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#home" class="logo" aria-label="Sri Venkateshwara Eye Clinic – Home">
+          <img src="logo-color.png" alt="Sri Venkateshwara Eye Clinic" class="logo-img" />
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#shop">Eyewear Shop</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div style="display:flex;align-items:center;gap:0;">
+          <div class="nav-cta" style="margin-left:16px;">
+            <a href="#contact" class="btn btn-primary">Book Appointment</a>
+          </div>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#shop">Eyewear Shop</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Book Appointment</a>
+  </div>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow fade-up delay-1">
+            <div class="hero-eyebrow-line"></div>
+            <span>Trusted Eye Care</span>
+          </div>
+          <h1 class="fade-up delay-2">
+            Clarity You<br /><em>Deserve</em>,<br />Care You Trust
+          </h1>
+          <p class="hero-desc fade-up delay-3">
+            Expert optometric care by B.Optom specialists — from comprehensive eye exams to premium eyewear. Your vision
+            is our mission.
+          </p>
+          <div class="hero-actions fade-up delay-4">
+            <a href="#contact" class="btn btn-primary">Book an Eye Exam</a>
+            <a href="#services" class="btn btn-outline">Explore Services</a>
+          </div>
+          <div class="hero-stats fade-up delay-5">
+            <div>
+              <div class="stat-num">1,50,000+</div>
+              <div class="stat-label">Happy Patients</div>
+            </div>
+            <div>
+              <div class="stat-num">40+</div>
+              <div class="stat-label">Years of Service</div>
+            </div>
+            <div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Dedicated Care</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="hero-img-main hero-img-card">
+              <img src="hero-main.png" alt="Doctor performing eye examination at Sri Venkateshwara Eye Clinic" />
+            </div>
+            <div class="hero-img-accent hero-img-card">
+              <img src="hero-accent.png" alt="Premium eyewear at Sri Venkateshwara Eye Clinic" />
+            </div>
+            <div class="hero-float-badge">
+              <div class="badge-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C8922A" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                </svg>
+              </div>
+              <div>
+                <div class="badge-text">Certified B.Optom</div>
+                <div class="badge-sub">Qualified Optometrist</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Ticker ─── -->
+  <div class="ticker">
+    <div class="ticker-inner" id="tickerInner">
+      <span>Comprehensive Eye Exams</span>
+      <span>Contact Lens Fittings</span>
+      <span>Premium Eyewear</span>
+      <span>Low Vision Aids</span>
+      <span>Children's Vision Care</span>
+      <span>Spectacle Prescriptions</span>
+      <span>Diabetic Eye Check</span>
+      <span>Blue Light Protection</span>
+      <span>Comprehensive Eye Exams</span>
+      <span>Contact Lens Fittings</span>
+      <span>Premium Eyewear</span>
+      <span>Low Vision Aids</span>
+      <span>Children's Vision Care</span>
+      <span>Spectacle Prescriptions</span>
+      <span>Diabetic Eye Check</span>
+      <span>Blue Light Protection</span>
+    </div>
+  </div>
+
+  <!-- ─── Services ─── -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">Our Services</div>
+        <h2 class="heading-lg">Complete Vision Care,<br />Under One Roof</h2>
+        <div class="divider"></div>
+        <p class="body-text" style="max-width:520px;">From routine check-ups to specialised optometric solutions, we
+          provide comprehensive eye care tailored to every patient's needs.</p>
+      </div>
+      <div class="services-grid">
+
+        <!-- Service cards -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <h3>Eye Examination</h3>
+          <p>Thorough refraction and visual acuity testing using advanced diagnostic equipment for accurate
+            prescriptions.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="8" width="20" height="12" rx="6" />
+              <circle cx="8.5" cy="14" r="3" />
+              <circle cx="15.5" cy="14" r="3" />
+              <path d="M8.5 8V6" />
+              <path d="M15.5 8V6" />
+            </svg>
+          </div>
+          <h3>Spectacle Prescription</h3>
+          <p>Precise prescription glasses including single vision, bifocal, progressive, and anti-glare lenses for all
+            ages.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+            </svg>
+          </div>
+          <h3>Contact Lens Fitting</h3>
+          <p>Professional fitting and consultation for soft, rigid, and specialised contact lenses with proper hygiene
+            guidance.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </div>
+          <h3>Children's Eye Care</h3>
+          <p>Early detection of amblyopia, squint, and refractive errors in children for timely intervention and
+            treatment.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <h3>Diabetic Eye Check</h3>
+          <p>Specialised retinal screenings for diabetic patients to detect early signs of diabetic retinopathy.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <h3>Low Vision Aids</h3>
+          <p>Assessment and provision of optical and non-optical devices to help patients with low vision lead
+            independent lives.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" opacity="0.1"
+                fill="currentColor" />
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 5v2M12 17v2M5 12H3M21 12h-2" stroke-linecap="round" />
+              <path d="M7 7l1.5 1.5M15.5 15.5L17 17M17 7l-1.5 1.5M8.5 15.5L7 17" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Dry Eye Management</h3>
+          <p>Comprehensive diagnosis and personalised treatment for dry eye disease, including lifestyle advice,
+            lubricant therapy, and advanced management options.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M12 7v1M12 12v1M9 10H8M16 10h-1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Computer Vision Syndrome</h3>
+          <p>Evaluation and relief for eye strain, headaches, and blurred vision caused by prolonged screen use — with
+            blue-light solutions and tailored vision therapy.</p>
+          <div class="service-arrow">Learn more →</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── About / Doctor ─── -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <div class="about-portrait">
+            <div class="about-portrait-placeholder">👁</div>
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-num">17+</div>
+            <div class="about-badge-label">Years of Experience</div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="tag">Meet Our Doctor</div>
+          <h2 class="heading-lg">Dr. Banu Chander</h2>
+          <p
+            style="font-family:var(--font-sans);font-size:1rem;color:var(--teal);font-weight:500;margin-bottom:4px;letter-spacing:0.02em;">
+            B.Optom · Qualified Optometrist</p>
+          <div class="divider"></div>
+          <p class="body-text" style="margin-bottom:18px;">
+            Sri Venkateshwara Eye Clinic is led by <strong>Dr. Banu Chander</strong>, a dedicated Bachelor of Optometry
+            (B.Optom) specialist with over <strong>17 years of clinical experience</strong>, committed to delivering
+            evidence-based, compassionate eye care to the community.
+          </p>
+          <p class="body-text" style="margin-bottom:32px;">
+            With a focus on preventive vision care, Dr. Banu Chander combines modern diagnostic tools with a
+            patient-first approach — ensuring accurate prescriptions and personalised treatment plans for patients of
+            all ages.
+          </p>
+          <div class="credentials">
+            <div class="credential">
+              <div class="credential-dot"></div>Bachelor of Optometry (B.Optom)
+            </div>
+            <div class="credential">
+              <div class="credential-dot"></div>17+ Years of Clinical Experience
+            </div>
+            <div class="credential">
+              <div class="credential-dot"></div>IACLE Certificate of Completion &mdash; Australia
+            </div>
+            <div class="credential">
+              <div class="credential-dot"></div>Contact Lens Practitioner Certified
+            </div>
+            <div class="credential">
+              <div class="credential-dot"></div>Diabetic Retinopathy Screening
+            </div>
+          </div>
+          <div style="margin-top:36px;">
+            <a href="#contact" class="btn btn-navy">Schedule a Consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Why Us ─── -->
+  <section class="why section">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag" style="border-color:rgba(200,146,42,0.3);background:rgba(200,146,42,0.08);">Why Choose Us</div>
+        <h2 class="heading-lg" style="color:var(--white);">Vision Care Backed by<br />Expertise & Compassion</h2>
+        <div class="divider"></div>
+        <p class="body-text" style="color:rgba(255,255,255,0.5);max-width:480px;">We blend clinical precision with
+          genuine patient care, making every visit comfortable and every outcome clear.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <h4>Certified Optometrist</h4>
+          <p>Our B.Optom qualified doctor brings professional expertise to every examination and consultation.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <h4>Modern Equipment</h4>
+          <p>Advanced slit lamp, auto-refractometer, and fundus photography for precise diagnostics.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <h4>All Age Groups</h4>
+          <p>From toddlers to seniors, we provide tailored care suited to every stage of life.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <h4>Affordable Pricing</h4>
+          <p>Quality eye care and premium eyewear at accessible prices for every household.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Products / Eyewear Shop ─── -->
+  <section class="shop section" id="shop">
+    <div class="container">
+      <div class="shop-header">
+        <div>
+          <div class="tag">Eyewear Collection</div>
+          <h2 class="heading-lg">Premium Frames &amp;<br />Lenses</h2>
+        </div>
+        <a href="#" class="btn btn-navy">View All Products</a>
+      </div>
+      <div class="shop-filters">
+        <button class="filter-btn active" onclick="filterProducts(this, 'all')">All</button>
+        <button class="filter-btn" onclick="filterProducts(this, 'frames')">Frames</button>
+        <button class="filter-btn" onclick="filterProducts(this, 'lenses')">Lenses</button>
+        <button class="filter-btn" onclick="filterProducts(this, 'sunglasses')">Sunglasses</button>
+        <button class="filter-btn" onclick="filterProducts(this, 'accessories')">Accessories</button>
+      </div>
+      <div class="products-grid" id="productsGrid">
+
+        <!-- Product 1 -->
+        <div class="product-card" data-cat="frames" id="product-1">
+          <div class="product-img">
+            <img src="product-frames.png" alt="Classic Havana Frame" loading="lazy" />
+            <div class="product-badge">New</div>
+            <button class="product-share"
+              onclick="shareProduct('Classic Havana Frame – Full Rim Acetate | ₹1,299', 'product-1')"
+              title="Share this item">
+              <svg viewBox="0 0 24 24">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+            <div class="product-wishlist"><svg viewBox="0 0 24 24">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+              </svg></div>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">Full Rim · Acetate</div>
+            <div class="product-name">Classic Havana Frame</div>
+            <div class="product-footer">
+              <div class="product-price">₹1,299 <span>₹1,800</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card" data-cat="sunglasses" id="product-2">
+          <div class="product-img">
+            <img src="product-sunglasses.png" alt="Navigator Sunglasses" loading="lazy" />
+            <button class="product-share"
+              onclick="shareProduct('Navigator Sunglasses – Polarised UV400 | ₹2,499', 'product-2')"
+              title="Share this item">
+              <svg viewBox="0 0 24 24">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+            <div class="product-wishlist"><svg viewBox="0 0 24 24">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+              </svg></div>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">Polarised · UV400</div>
+            <div class="product-name">Navigator Sunglasses</div>
+            <div class="product-footer">
+              <div class="product-price">₹2,499</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" data-cat="lenses" id="product-3">
+          <div class="product-img">
+            <img src="product-lens.png" alt="AirComfort Contact Lens" loading="lazy" />
+            <div class="product-badge" style="background:var(--teal);">Popular</div>
+            <button class="product-share"
+              onclick="shareProduct('AirComfort Contact Lens – Monthly Silicone Hydrogel | ₹850', 'product-3')"
+              title="Share this item">
+              <svg viewBox="0 0 24 24">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+            <div class="product-wishlist"><svg viewBox="0 0 24 24">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+              </svg></div>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">Monthly · Silicone Hydrogel</div>
+            <div class="product-name">AirComfort Contact Lens</div>
+            <div class="product-footer">
+              <div class="product-price">₹850 <span>₹1,100</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" data-cat="accessories" id="product-4">
+          <div class="product-img">
+            <img src="product-kit.png" alt="Premium Lens Cleaning Kit" loading="lazy" />
+            <button class="product-share"
+              onclick="shareProduct('Premium Lens Cleaning Kit – Lens Care Solution | ₹399', 'product-4')"
+              title="Share this item">
+              <svg viewBox="0 0 24 24">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+            <div class="product-wishlist"><svg viewBox="0 0 24 24">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+              </svg></div>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">Lens Care · Solution</div>
+            <div class="product-name">Premium Lens Cleaning Kit</div>
+            <div class="product-footer">
+              <div class="product-price">₹399</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Appointment ─── -->
+  <section class="appointment section" id="contact">
+    <div class="container">
+      <div class="appointment-inner">
+        <div class="appt-left" style="position:relative;z-index:1;">
+          <div class="tag" style="border-color:rgba(200,146,42,0.3);background:rgba(200,146,42,0.1);">Book An
+            Appointment</div>
+          <h2 class="heading-lg">Schedule Your Eye Examination Today</h2>
+          <p class="body-text" style="margin-bottom:40px;">Take the first step towards better vision. Our optometrist
+            will personally attend to you at your convenient time.</p>
+          <div class="appt-info">
+            <div class="appt-info-item">
+              <div class="icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div class="text">
+                <strong>Clinic Address</strong>
+                Bairi Complex, Opp To Old Amma Hospital,<br />Ambedkar Chowk, Rajanna Siricilla – 505 301
+              </div>
+            </div>
+            <div class="appt-info-item">
+              <div class="icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <div class="text">
+                <strong>Clinic Hours</strong>
+                Mon – Sat: 9:00 AM – 9:00 PM<br />Sunday: 9:00 AM – 12:00 PM
+              </div>
+            </div>
+            <div class="appt-info-item">
+              <div class="icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z" />
+                </svg>
+              </div>
+              <div class="text">
+                <strong>Phone / WhatsApp</strong>
+                +91 8401895456
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="appt-form">
+          <h3 class="heading-md" style="margin-bottom:24px;">Request Appointment</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input id="appt-fname" type="text" placeholder="Ramesh" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input id="appt-lname" type="text" placeholder="Kumar" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input id="appt-phone" type="tel" placeholder="+91 9876543210" />
+          </div>
+          <div class="form-group">
+            <label>Service Required</label>
+            <select id="appt-service">
+              <option>Select a service</option>
+              <option>Eye Examination</option>
+              <option>Spectacle Prescription</option>
+              <option>Contact Lens Fitting</option>
+              <option>Children's Eye Care</option>
+              <option>Dry Eye Management</option>
+              <option>Computer Vision Syndrome</option>
+              <option>Diabetic Eye Check</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date</label>
+              <input id="appt-date" type="date" />
+            </div>
+            <div class="form-group">
+              <label>Preferred Time</label>
+              <select id="appt-time">
+                <option>Morning (9–12)</option>
+                <option>Afternoon (12–4)</option>
+                <option>Evening (4–8)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Additional Notes</label>
+            <textarea id="appt-notes" placeholder="Any specific concerns or symptoms..."></textarea>
+          </div>
+          <button class="btn btn-primary form-submit" onclick="submitForm(this)">Confirm Appointment →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Testimonials ─── -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="heading-lg">Testimonials</h2>
+      </div>
+      <div class="testimonials-slider" id="testimonialsSlider">
+        <div class="testimonials-track" id="testimonialsTrack">
+
+          <div class="testimonial-card">
+            <div class="tc-header">
+              <div class="tc-avatar">PR</div>
+              <div class="tc-meta">
+                <div class="tc-name">Priya Reddy</div>
+                <div class="tc-time">3 months ago</div>
+              </div>
+              <svg class="tc-google" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 010-9.18l-7.98-6.19a24.08 24.08 0 000 21.56l7.98-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            </div>
+            <div class="tc-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              <svg class="tc-verified" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <p>Very professional and thorough eye examination. The doctor explained everything clearly and the spectacle prescription was perfect. Highly recommend this clinic!</p>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="tc-header">
+              <div class="tc-avatar">SK</div>
+              <div class="tc-meta">
+                <div class="tc-name">Suresh Kumar</div>
+                <div class="tc-time">3 months ago</div>
+              </div>
+              <svg class="tc-google" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 010-9.18l-7.98-6.19a24.08 24.08 0 000 21.56l7.98-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            </div>
+            <div class="tc-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              <svg class="tc-verified" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <p>Friendly Staff quick response and best treatment for my son's myopia. We visited Sri Venkateshwara Eye Clinic and they diagnosed it beautifully. Wonderful care for children.</p>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="tc-header">
+              <div class="tc-avatar">AM</div>
+              <div class="tc-meta">
+                <div class="tc-name">Anitha Murthy</div>
+                <div class="tc-time">2 months ago</div>
+              </div>
+              <svg class="tc-google" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 010-9.18l-7.98-6.19a24.08 24.08 0 000 21.56l7.98-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            </div>
+            <div class="tc-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              <svg class="tc-verified" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <p>The clinic was very clean, well-organized, and equipped with modern technology. The staff was friendly and welcoming, and the appointment scheduling process wa...</p>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="tc-header">
+              <div class="tc-avatar">RN</div>
+              <div class="tc-meta">
+                <div class="tc-name">Rajesh Naik</div>
+                <div class="tc-time">1 month ago</div>
+              </div>
+              <svg class="tc-google" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 010-9.18l-7.98-6.19a24.08 24.08 0 000 21.56l7.98-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            </div>
+            <div class="tc-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              <svg class="tc-verified" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <p>I had severe dry eye issues for months. Dr. Banu Chander diagnosed the root cause and gave me a personalised treatment plan. Within weeks, my eyes felt so much better. Truly grateful!</p>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="tc-header">
+              <div class="tc-avatar">LS</div>
+              <div class="tc-meta">
+                <div class="tc-name">Lakshmi Srinivas</div>
+                <div class="tc-time">2 weeks ago</div>
+              </div>
+              <svg class="tc-google" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 010-9.18l-7.98-6.19a24.08 24.08 0 000 21.56l7.98-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            </div>
+            <div class="tc-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              <svg class="tc-verified" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <p>Well experienced and Excellent service from the doctor. As a software engineer, I was struggling with constant headaches from screen time. The treatment here changed my daily life!</p>
+          </div>
+
+        </div>
+        <button class="slider-nav" id="sliderNext" aria-label="Next reviews">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand col -->
+        <div class="footer-brand">
+          <div class="footer-logo-box">
+            <img src="logo-color.png" alt="Sri Venkateshwara Eye Clinic" />
+          </div>
+          <p>Trusted eye care in Rajanna Siricilla, led by Dr. Banu Chander (B.Optom) with 17+ years of experience. We are committed to protecting and enhancing your vision with compassionate, expert care.</p>
+        </div>
+
+        <!-- Quick Links col -->
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#shop">Eyewear Shop</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Our Services col -->
+        <div class="footer-col">
+          <h5>Our Services</h5>
+          <ul>
+            <li><a href="#services">Eye Examination</a></li>
+            <li><a href="#services">Spectacle Prescription</a></li>
+            <li><a href="#services">Contact Lens Fitting</a></li>
+            <li><a href="#services">Dry Eye Management</a></li>
+            <li><a href="#services">Computer Vision Syndrome</a></li>
+            <li><a href="#services">Children's Eye Care</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact col -->
+        <div class="footer-col">
+          <h5>Contact Us</h5>
+          <!-- Phone -->
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            </div>
+            <div class="footer-contact-text"><a href="tel:+918401895456">+91 8401895456</a></div>
+          </div>
+          <!-- Email -->
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="footer-contact-text"><a href="mailto:srivenkateshwaraeyeclinic@gmail.com">srivenkateshwaraeyeclinic<br/>@gmail.com</a></div>
+          </div>
+          <!-- Address -->
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="footer-contact-text">Bairi Complex, Opp To Old Amma Hospital,<br/>Ambedkar Chowk, Rajanna Siricilla – 505 301</div>
+          </div>
+          <!-- Social icons -->
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/profile.php?id=61579668735480" target="_blank" class="footer-social-btn" title="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/sri_venkateshwaraeyeclinic" target="_blank" class="footer-social-btn" title="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg>
+            </a>
+            <a href="https://wa.me/918401895456" target="_blank" class="footer-social-btn" title="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom -->
+      <div class="footer-bottom">
+        <span>© 2025 Sri Venkateshwara Eye Clinic. All Rights Reserved.</span>
+        <div class="footer-powered">
+          <span>Powered By</span>
+          <img src="Logo-No-BG.png" alt="Elitex" />
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Social Sidebar -->
+  <div class="social-sidebar">
+    <a href="https://www.facebook.com/profile.php?id=61579668735480" target="_blank" class="si-fb" title="Facebook" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/sri_venkateshwaraeyeclinic" target="_blank" class="si-ig" title="Instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://wa.me/918401895456" target="_blank" class="si-wa" title="WhatsApp" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    </a>
+  </div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <script>
+    // ─── Product Filters ───
+    function filterProducts(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ─── Share Product ───
+    function shareProduct(productLabel, productId) {
+      // Build a friendly enquiry message
+      const msg = 'Hi! I am interested in the following item from your eyewear collection:\n\n' +
+        '🛍️ ' + productLabel + '\n\n' +
+        'Could you please share more details or help me place an order? Thank you!';
+      // Scroll to the contact/appointment section
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      // After scroll, pre-fill the message textarea
+      setTimeout(() => {
+        const textarea = contactSection ? contactSection.querySelector('textarea') : null;
+        if (textarea) {
+          textarea.value = msg;
+          textarea.focus();
+          textarea.style.borderColor = 'var(--gold)';
+        }
+      }, 700);
+    }
+
+    // ─── Form Submit → WhatsApp ───
+    function submitForm(btn) {
+      const fname   = (document.getElementById('appt-fname')?.value || '').trim();
+      const lname   = (document.getElementById('appt-lname')?.value || '').trim();
+      const phone   = (document.getElementById('appt-phone')?.value || '').trim();
+      const service = (document.getElementById('appt-service')?.value || '').trim();
+      const date    = (document.getElementById('appt-date')?.value || '').trim();
+      const time    = (document.getElementById('appt-time')?.value || '').trim();
+      const notes   = (document.getElementById('appt-notes')?.value || '').trim();
+
+      // Basic validation
+      if (!fname || !phone || service === 'Select a service') {
+        alert('Please fill in your name, phone number, and select a service.');
+        return;
+      }
+
+      // Format date nicely
+      const displayDate = date
+        ? new Date(date).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
+        : 'Not specified';
+
+      // Build WhatsApp message
+      const msg =
+        `*Appointment Request*
+*Sri Venkateshwara Eye Clinic*
+──────────────────────
+*Name:* ${fname} ${lname}
+*Phone:* ${phone}
+*Service:* ${service}
+*Date:* ${displayDate}
+*Time Preference:* ${time}
+*Notes:* ${notes || 'None'}
+──────────────────────
+Kindly confirm the appointment. Thank you!`;
+
+      // Show button feedback
+      btn.textContent = 'Opening WhatsApp...';
+      btn.style.opacity = '0.75';
+
+      // Open WhatsApp with pre-filled message
+      setTimeout(() => {
+        window.open('https://wa.me/918401895456?text=' + encodeURIComponent(msg), '_blank');
+        btn.textContent = 'Sent via WhatsApp ✓';
+        btn.style.background = '#25D366';
+        btn.style.opacity = '1';
+        setTimeout(() => {
+          btn.textContent = 'Confirm Appointment →';
+          btn.style.background = '';
+        }, 4000);
+      }, 600);
+    }
+
+    // ─── Hamburger ───
+    const ham = document.getElementById('hamburger');
+    const mob = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+      mob.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => mob.classList.remove('open'));
+    });
+
+    // ─── Scroll Top ───
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+    });
+
+    // ─── Active nav ───
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // ─── Testimonial Slider ───
+    (function () {
+      const track = document.getElementById('testimonialsTrack');
+      const dotsContainer = document.getElementById('sliderDots');
+      const nextBtn = document.getElementById('sliderNext');
+      const cards = track.querySelectorAll('.testimonial-card');
+      const totalCards = cards.length;
+      let currentIndex = 0;
+      let autoSlideTimer;
+
+      function getVisibleCount() {
+        if (window.innerWidth <= 580) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+      }
+
+      function getMaxIndex() {
+        return Math.max(0, totalCards - getVisibleCount());
+      }
+
+      function buildDots() {
+        dotsContainer.innerHTML = '';
+        const maxIdx = getMaxIndex();
+        for (let i = 0; i <= maxIdx; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'slider-dot' + (i === currentIndex ? ' active' : '');
+          dot.addEventListener('click', () => { goToSlide(i); resetAutoSlide(); });
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function goToSlide(index) {
+        const maxIdx = getMaxIndex();
+        currentIndex = index > maxIdx ? 0 : index;
+        const gap = 20;
+        const visibleCount = getVisibleCount();
+        const cardWidth = (track.parentElement.offsetWidth - gap * (visibleCount - 1)) / visibleCount;
+        track.style.transform = 'translateX(-' + (currentIndex * (cardWidth + gap)) + 'px)';
+        dotsContainer.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+      }
+
+      function startAutoSlide() { autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 2000); }
+      function stopAutoSlide() { clearInterval(autoSlideTimer); }
+      function resetAutoSlide() { stopAutoSlide(); startAutoSlide(); }
+
+      nextBtn.addEventListener('click', () => { goToSlide(currentIndex + 1); resetAutoSlide(); });
+      track.addEventListener('mouseenter', stopAutoSlide);
+      track.addEventListener('mouseleave', startAutoSlide);
+      window.addEventListener('resize', () => { buildDots(); goToSlide(Math.min(currentIndex, getMaxIndex())); });
+
+      buildDots();
+      goToSlide(0);
+      startAutoSlide();
+    })();
+  </script>
+
+</body>
+
+</html>
