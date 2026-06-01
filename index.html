@@ -1439,19 +1439,36 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      margin-top: 4px;
     }
     .footer-powered span {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.35);
     }
-    .footer-powered img {
-      height: 52px;
+    .footer-powered-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border: 1px solid rgba(200,146,42,0.2);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      transition: all var(--transition);
+    }
+    .footer-powered-logo:hover {
+      border-color: rgba(200,146,42,0.45);
+      background: rgba(255,255,255,0.07);
+      box-shadow: 0 0 24px rgba(200,146,42,0.1);
+    }
+    .footer-powered-logo img {
+      height: 80px;
       width: auto;
       display: block;
+      filter: brightness(1.05);
     }
 
     /* ─── Mobile Menu ─── */
@@ -2505,7 +2522,9 @@
         <span>© 2025 Sri Venkateshwara Eye Clinic. All Rights Reserved.</span>
         <div class="footer-powered">
           <span>Powered By</span>
-          <img src="Logo-No-BG.png" alt="Elitex" />
+          <div class="footer-powered-logo">
+            <img src="Logo-No-BG.png" alt="Elitex" />
+          </div>
         </div>
       </div>
     </div>
